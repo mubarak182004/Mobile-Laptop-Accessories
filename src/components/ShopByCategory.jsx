@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import watchImg from "../assets/smartwatch_product_only.png";
 
 const categories = [
   {
@@ -18,7 +19,7 @@ const categories = [
     id: "watch",
     title: "Smart Watches",
     description: "Premium Smart Watches & Accessories",
-    img: "file:///C:/Users/mubar/.gemini/antigravity-ide/brain/35dba240-ed48-48ac-ae13-48c2d3f2c01/smartwatch_vertical_card_1782564558035.png",
+    img: watchImg,
   },
 ];
 
@@ -56,42 +57,42 @@ export default function ShopByCategory() {
         custom={2}
       >
         {categories.map((cat, idx) => (
-          <motion.div
-            key={cat.id}
-            className="group relative bg-white/5 backdrop-blur-xl border border-white/20 rounded-3xl shadow-lg overflow-hidden group-hover:border-[#E4B941]"
-            whileHover={{
-              scale: 1.03,
-              boxShadow: "0 25px 45px rgba(228,185,65,0.35)"
-            }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            variants={sectionVariant}
-            custom={idx + 3}
-          >
-            <div className="relative h-64 overflow-hidden">
-              <motion.img
-                src={cat.img}
-                alt={cat.title}
-                className="object-cover w-full h-full"
-                whileHover={{ scale: 1.1 }}
-                transition={{ duration: 0.4 }}
-              />
-            </div>
-            <div className="p-6 text-center">
-              <h3 className="text-2xl md:text-3xl font-semibold text-white mb-2">{cat.title}</h3>
-              <p className="text-sm md:text-base text-white/70 mb-4">{cat.description}</p>
-              <motion.button
-                className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-[#E4B941] to-[#D4AF37] text-white font-medium rounded-full transition-all duration-300 hover:scale-105 shadow-[0_0_12px_#E4B941] group-hover:shadow-lg group-hover:shadow-[#E4B941]/50"
-                whileHover={{ y: -2 }}
-                whileTap={{ y: 1 }}
-              >
-                Explore Collection
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </motion.button>
-            </div>
-            <div className="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-[#E4B941] to-[#D4AF37] opacity-0 transition-opacity duration-300 group-hover:opacity-50 pointer-events-none" />
-          </motion.div>
+            <motion.div
+              key={cat.id}
+              className="group relative bg-black rounded-3xl border border-gray-700 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgba(228,185,65,0.18)] hover:border-[#E4B941]"
+              whileHover={{ y: -12, scale: 1.03, boxShadow: "0 20px 50px rgba(228,185,65,0.18)" }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              variants={sectionVariant}
+              custom={idx + 3}
+            >
+              <div className="relative h-64 overflow-hidden rounded-t-3xl">
+                <motion.img
+                  src={cat.img}
+                  alt={cat.title}
+                  className="object-cover w-full h-full"
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ duration: 0.6 }}
+                />
+              </div>
+              <div className="p-6 text-center">
+                <h3 className="text-2xl md:text-3xl font-semibold text-white mb-2 transition-colors duration-300 group-hover:text-[#E4B941]">
+                  {cat.title}
+                </h3>
+                <p className="text-sm md:text-base text-gray-400 mb-4 transition-colors duration-300 group-hover:text-gray-300">
+                  {cat.description}
+                </p>
+                <motion.button
+                  className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-[#E4B941] to-[#D4AF37] text-white font-medium rounded-full transition-transform duration-300 hover:scale-105 shadow-[0_0_12px_#E4B941]"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ y: 1 }}
+                >
+                  Explore Collection
+                  <svg className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </motion.button>
+              </div>
+            </motion.div>
         ))}
       </motion.div>
     </section>
