@@ -5,3 +5,42 @@
     @apply bg-white/10 backdrop-blur-xs border border-white/20 rounded-xl;
   }
 }
+
+
+/* Premium Contact Hero Background */
+.contact-hero-bg {
+  background-color: #050505;
+  position: relative;
+  overflow: hidden;
+}
+.contact-hero-bg::before,
+.contact-hero-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.contact-hero-bg::before {
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: #7C3AED;
+  opacity: 0.25;
+  filter: blur(250px);
+}
+.contact-hero-bg::after {
+  bottom: -250px;
+  right: -250px;
+  width: 800px;
+  height: 800px;
+  background: #5B21B6;
+  opacity: 0.18;
+  filter: blur(300px);
+}
+.center-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9,9,9,0.2);
+  pointer-events: none;
+}

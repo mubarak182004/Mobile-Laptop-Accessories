@@ -23,12 +23,13 @@ const ContactUs = () => {
     <section className='bg-matte-black text-white'>
       {/* HERO */}
       <motion.div
-        className='relative flex items-center justify-center min-h-screen bg-gradient-to-b from-[#111] to-black overflow-hidden pt-[80px]'
+        className='relative flex items-center justify-center min-h-screen overflow-hidden pt-[80px] contact-hero-bg'
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <div className='absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_left,_#e4b941_0%,_transparent_70%)]' />
+        {/* Background layers are handled via CSS pseudo-elements */}
+        <div className="center-overlay"></div>
         <div className='relative z-10 text-center max-w-2xl px-4'>
           <h1 className='text-5xl md:text-6xl font-extrabold text-white mb-4'>Contact MTECH Supreme</h1>
           <p className='text-lg text-gray-300 mb-6'>We're here to help you with smartphones, laptops, smart watches, and premium accessories.</p>
